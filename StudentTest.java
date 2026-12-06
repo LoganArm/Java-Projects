@@ -1,27 +1,57 @@
+class DateOfBirth {
+    int month;
+    int day;
+    int year;
+
+    DateOfBirth(int month, int day, int year) {
+        this.month = month;
+        this.day = day;
+        this.year = year;
+    }
+
+    String getDate() {
+        return month + "/" + day + "/" + year;
+    }
+}
+
 class Student {
 
-    // Properties
+    
+    static int studentCount = 0;
+    static final int MAX_COURSES = 6;     
+
+    
     String name;
-    int age;
+    DateOfBirth dob;
     String email;
     String phone;
     String stage;
-    String[] courses = new String[6];   // room for up to 6 courses
+    String[] courses = new String[MAX_COURSES];
 
-    // Constructor: sets all the properties
-    Student(String name, int age, String email, String phone, String stage, String[] courses) {
+    
+    Student(String name, DateOfBirth dob, String email, String phone, String stage, String[] courses) {
         this.name = name;
-        this.age = age;
+        this.dob = dob;
         this.email = email;
         this.phone = phone;
         this.stage = stage;
         this.courses = courses;
+        studentCount++;                   
     }
 
-    // Prints all of the student's information
+    
+    static int getStudentCount() {
+        return studentCount;
+    }
+
+    static void displayStudentCount() {
+        System.out.println("Total students created: " + studentCount);
+    }
+
+    
     void printMe() {
         System.out.println("Name:    " + name);
-        System.out.println("Age:     " + age);
+        System.out.println("Born:    " + dob.getDate());
         System.out.println("Email:   " + email);
         System.out.println("Phone:   " + phone);
         System.out.println("Stage:   " + stage);
@@ -36,18 +66,19 @@ class Student {
 public class StudentTest {
     public static void main(String[] args) {
 
-        // Three students, each with a different number of courses
-        Student s1 = new Student("Ava Smith", 19, "ava@email.com", "555-0101", "Freshman",
-                new String[] {"Java", "Math"});
+        Student s1 = new Student("Ava Smith", new DateOfBirth(3, 14, 2007), "ava@email.com",
+                "555-0101", "Freshman", new String[] {"Java", "Math"});
 
-        Student s2 = new Student("Ben Jones", 21, "ben@email.com", "555-0102", "Junior",
-                new String[] {"Java", "Databases", "Networking", "English"});
+        Student s2 = new Student("Ben Jones", new DateOfBirth(8, 2, 2005), "ben@email.com",
+                "555-0102", "Junior", new String[] {"Java", "Databases", "Networking", "English"});
 
-        Student s3 = new Student("Cara Lee", 20, "cara@email.com", "555-0103", "Sophomore",
-                new String[] {"Java", "Math", "Physics", "History", "Art", "Biology"});
+        Student s3 = new Student("Cara Lee", new DateOfBirth(11, 21, 2006), "cara@email.com",
+                "555-0103", "Sophomore", new String[] {"Java", "Math", "Physics", "History", "Art", "Biology"});
 
         s1.printMe();
         s2.printMe();
         s3.printMe();
+
+        Student.displayStudentCount();
     }
 }
