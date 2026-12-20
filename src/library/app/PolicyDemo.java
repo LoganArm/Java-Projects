@@ -2,7 +2,6 @@ package library.app;
 
 import java.time.LocalDate;
 
-import library.model.Fine;
 import library.model.FinePolicy;
 import library.model.Loan;
 import library.model.Member;
