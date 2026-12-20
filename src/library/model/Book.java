@@ -1,17 +1,12 @@
-/** A title in the library catalog, with a count of physical copies. */
-public class Book {
+package library.model;
+
+public final class Book {
     private final String isbn;
     private final String title;
     private final String author;
     private int copiesTotal;
     private int copiesAvailable;
 
-    /**
-     * Creates a book.
-     *
-     * @param copies number of copies owned (at least 1)
-     * @throws IllegalArgumentException if copies is less than 1
-     */
     public Book(String isbn, String title, String author, int copies) {
         if (copies < 1) {
             throw new IllegalArgumentException("copies must be at least 1");
@@ -23,24 +18,20 @@ public class Book {
         this.copiesAvailable = copies;
     }
 
-    /** Returns true if at least one copy is on the shelf. */
     public boolean isAvailable() {
         return copiesAvailable > 0;
     }
 
-    /** Adds more copies of this book to the catalog. */
-    void addCopies(int count) {
+    public void addCopies(int count) {
         copiesTotal += count;
         copiesAvailable += count;
     }
 
-    /** Takes one copy off the shelf (used at checkout). */
-    void takeCopy() {
+    public void takeCopy() {
         copiesAvailable--;
     }
 
-    /** Puts one copy back on the shelf (used at return). */
-    void returnCopy() {
+    public void returnCopy() {
         copiesAvailable++;
     }
 

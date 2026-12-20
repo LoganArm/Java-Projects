@@ -1,12 +1,12 @@
-/** A late fee charged to a member for one overdue loan. */
-public class Fine {
+package library.model;
+
+public final class Fine {
     private final int fineId;
     private final Member member;
     private final Loan loan;
     private final double amount;
     private boolean paid;
 
-    /** Creates an unpaid fine. Use Library.returnBook, which creates fines automatically. */
     public Fine(int fineId, Member member, Loan loan, double amount) {
         this.fineId = fineId;
         this.member = member;
@@ -14,8 +14,7 @@ public class Fine {
         this.amount = amount;
     }
 
-    /** Marks this fine as paid. */
-    void markPaid() {
+    public void markPaid() {
         paid = true;
     }
 
